@@ -1,0 +1,109 @@
+{
+  "projectType": "frontend",
+  "projectName": "Astro Portfolio",
+  "projectDescription": "A modern, content-rich personal portfolio built with Astro v5, showcasing projects, blog posts, and professional experience",
+  "theme": "palm",
+  "primaryColor": "#747474",
+  "lightColor": "#0f0f0f",
+  "darkColor": "#aaaaaa",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/project-structure",
+              "features/components",
+              "features/content-collections",
+              "features/i18n",
+              "features/theming"
+            ]
+          },
+          {
+            "group": "Content Management",
+            "pages": [
+              "content/blog-posts",
+              "content/projects",
+              "content/work-experience",
+              "content/resources"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/site-config",
+              "customization/styling",
+              "customization/components",
+              "customization/layouts"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/cloudflare-pages",
+              "deployment/environment-variables",
+              "deployment/custom-domain"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Configuration",
+            "pages": [
+              "reference/astro-config",
+              "reference/site-config",
+              "reference/content-schema"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "reference/components/home",
+              "reference/components/navigation",
+              "reference/components/shared",
+              "reference/components/ui"
+            ]
+          },
+          {
+            "group": "API Routes",
+            "pages": [
+              "reference/api/newsletter"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Astro v5 with optimal performance and SEO",
+    "Content Collections for organized content management",
+    "Multi-language support (i18n)",
+    "Multi-theme support (light, dark, sepia)",
+    "Blog with 35+ posts and series support",
+    "Project portfolio with 26+ showcases",
+    "Newsletter integration with API endpoint",
+    "Social sharing and integration",
+    "Tailwind CSS v4 styling",
+    "Cloudflare Pages deployment"
+  ],
+  "publicApiSurface": [
+    "/api/newsletter - Newsletter subscription endpoint",
+    "Content Collections: blog, projects, experience, advisory, operatingNotes, sponsors",
+    "Components: About, Blogs, Projects, WorkExperience, HeroText, HeroImage",
+    "Layouts: Layout.astro, BlogLayout.astro",
+    "Pages: index, about, blog, projects, advisory, operating-notes, resources, contact"
+  ]
+}
