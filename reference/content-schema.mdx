@@ -1,0 +1,711 @@
+---
+title: "Content Schema Reference"
+description: "Complete reference for all content collection schemas and data structures"
+---
+
+This page documents all content collections defined in `src/content.config.ts`. The portfolio uses Astro's Content Collections API with Zod schemas for type-safe content management.
+
+## Overview
+
+The content configuration defines 11 collections with strict type validation using Zod schemas. Collections are split between data loaders (JSON files) and content-type collections (MDX files).
+
+```typescript
+// Content configuration location
+~/workspace/source/src/content.config.ts
+```
+
+## Collection Types
+
+<Tabs>
+  <Tab title="Data Collections">
+    Collections that use the `file()` loader to load data from JSON files:
+    - **socials** - Social media links
+    - **books** - Book recommendations
+    - **techStack** - Technology stack items
+    - **desktopSetup** - Desktop setup gear
+  </Tab>
+  
+  <Tab title="Content Collections">
+    Collections that use MDX/Markdown files with frontmatter:
+    - **about** - About page content
+    - **operatingNotes** - Operating principles
+    - **advisory** - Advisory services
+    - **blog** - Blog posts
+    - **experience** - Work experience
+    - **projects** - Portfolio projects
+    - **sponsors** - Site sponsors
+  </Tab>
+</Tabs>
+
+## Data Collections
+
+### Socials Collection
+
+Social media profiles and external links.
+
+```typescript
+loader: file('src/data/socials.json')
+```
+
+<ParamField path="id" type="string" required>
+  Unique identifier for the social platform
+  
+  **Example:** `"twitter"`, `"github"`, `"linkedin"`
+</ParamField>
+
+<ParamField path="name" type="string" required>
+  Display name of the social platform
+  
+  **Example:** `"Twitter"`, `"GitHub"`, `"LinkedIn"`
+</ParamField>
+
+<ParamField path="url" type="string (URL)" required>
+  Full URL to the social profile. Must be a valid URL format.
+  
+  **Example:** `"https://twitter.com/lewiskori"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="icon" type="string" required>
+  Icon identifier for displaying the platform icon
+  
+  **Example:** `"twitter"`, `"github-alt"`, `"linkedin-in"`
+</ParamField>
+
+<ParamField path="ariaLabel" type="string" required>
+  Accessibility label for screen readers
+  
+  **Example:** `"Follow me on Twitter"`, `"View my GitHub profile"`
+</ParamField>
+
+### Books Collection
+
+Recommended books and reading list.
+
+```typescript
+loader: file('src/data/books.json')
+```
+
+<ParamField path="id" type="string" required>
+  Unique identifier for the book
+  
+  **Example:** `"atomic-habits"`, `"zero-to-one"`
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  Full title of the book
+  
+  **Example:** `"Atomic Habits"`, `"Zero to One"`
+</ParamField>
+
+<ParamField path="author" type="string" required>
+  Author name(s)
+  
+  **Example:** `"James Clear"`, `"Peter Thiel"`
+</ParamField>
+
+<ParamField path="image" type="string" required>
+  Path or URL to the book cover image
+  
+  **Example:** `"/images/books/atomic-habits.jpg"`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Brief description or review of the book
+  
+  **Example:** `"Practical strategies for building good habits and breaking bad ones"`
+</ParamField>
+
+<ParamField path="link" type="string" required>
+  Link to purchase or learn more about the book
+  
+  **Example:** `"https://amzn.to/..."`
+</ParamField>
+
+### Tech Stack Collection
+
+Technologies and tools used in development.
+
+```typescript
+loader: file('src/data/tech-stack.json')
+```
+
+<ParamField path="id" type="string" required>
+  Unique identifier for the technology
+  
+  **Example:** `"astro"`, `"typescript"`, `"tailwind"`
+</ParamField>
+
+<ParamField path="name" type="string" required>
+  Display name of the technology
+  
+  **Example:** `"Astro"`, `"TypeScript"`, `"Tailwind CSS"`
+</ParamField>
+
+<ParamField path="image" type="string" required>
+  Path or URL to the technology logo
+  
+  **Example:** `"/images/tech/astro.svg"`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Brief description of how the technology is used
+  
+  **Example:** `"Static site generation framework"`
+</ParamField>
+
+<ParamField path="link" type="string (URL)" required>
+  Official website or documentation URL
+  
+  **Example:** `"https://astro.build"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+### Desktop Setup Collection
+
+Physical desk setup and equipment.
+
+```typescript
+loader: file('src/data/desktop-setup.json')
+```
+
+<ParamField path="id" type="string" required>
+  Unique identifier for the item
+  
+  **Example:** `"monitor"`, `"keyboard"`, `"desk"`
+</ParamField>
+
+<ParamField path="name" type="string" required>
+  Product name
+  
+  **Example:** `"Dell UltraSharp 27\""`, `"Keychron K2"`
+</ParamField>
+
+<ParamField path="image" type="string" required>
+  Path or URL to product image
+  
+  **Example:** `"/images/setup/monitor.jpg"`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Description of the product and why it's used
+  
+  **Example:** `"4K monitor for development work"`
+</ParamField>
+
+<ParamField path="link" type="string" required>
+  Purchase link or product page
+  
+  **Example:** `"https://amzn.to/..."`
+</ParamField>
+
+## Content Collections
+
+### About Collection
+
+About page content without schema validation.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="schema" type="none">
+  No schema defined - allows flexible frontmatter
+  
+  **Content Type:** MDX/Markdown files in `src/content/about/`
+</ParamField>
+
+### Operating Notes Collection
+
+Personal operating principles and work philosophy.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="title" type="string" required>
+  Title of the operating note
+  
+  **Example:** `"How I Work"`, `"Communication Guidelines"`
+</ParamField>
+
+<ParamField path="subtitle" type="string" required>
+  Subtitle or tagline for the note
+  
+  **Example:** `"Principles for effective collaboration"`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Brief description for SEO and previews
+  
+  **Example:** `"My approach to async communication and deep work"`
+</ParamField>
+
+<ParamField path="lastUpdated" type="Date" required>
+  Last modification date
+  
+  **Format:** ISO date string (coerced to Date object)
+  
+  **Example:** `"2024-03-15"` → `Date object`
+  
+  **Validation:** `z.coerce.date()`
+</ParamField>
+
+### Advisory Collection
+
+Advisory services and consulting information.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="title" type="string" required>
+  Title of the advisory service or page
+  
+  **Example:** `"Technical Advisory"`, `"Product Strategy"`
+</ParamField>
+
+<ParamField path="subtitle" type="string" required>
+  Subtitle describing the service
+  
+  **Example:** `"Help scaling your technical organization"`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Detailed description for SEO
+  
+  **Example:** `"Strategic technical advice for growing companies"`
+</ParamField>
+
+<ParamField path="lastUpdated" type="Date" required>
+  Last modification date
+  
+  **Validation:** `z.coerce.date()`
+</ParamField>
+
+<ParamField path="featuredImage" type="string" optional>
+  Optional featured image for the advisory page
+  
+  **Example:** `"/images/advisory/hero.jpg"`
+</ParamField>
+
+### Blog Collection
+
+Blog posts and articles.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="title" type="string" required>
+  Blog post title
+  
+  **Example:** `"Building Scalable Systems"`
+</ParamField>
+
+<ParamField path="author" type="string" required>
+  Author name
+  
+  **Example:** `"Lewis Kori"`
+</ParamField>
+
+<ParamField path="tags" type="string[]" required>
+  Array of tag strings for categorization
+  
+  **Example:** `["python", "web-development", "api"]`
+  
+  **Validation:** `z.array(z.string())`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Post summary for SEO and previews
+  
+  **Example:** `"Learn how to build scalable backend systems"`
+</ParamField>
+
+<ParamField path="dateCreated" type="Date" required>
+  Publication date
+  
+  **Validation:** `z.coerce.date()`
+</ParamField>
+
+<ParamField path="cover_image" type="string" optional>
+  Optional cover image path
+  
+  **Example:** `"/images/blog/post-cover.jpg"`
+</ParamField>
+
+<ParamField path="series" type="string" optional>
+  Optional series name if post is part of a series
+  
+  **Example:** `"Django REST Framework Tutorial"`
+</ParamField>
+
+<ParamField path="sponsors" type="string[]" optional>
+  Optional array of sponsor IDs for the post
+  
+  **Example:** `["sponsor-1", "sponsor-2"]`
+  
+  **Validation:** `z.array(z.string())`
+</ParamField>
+
+<ParamField path="canonical_url" type="string (URL)" optional>
+  Optional canonical URL if post was published elsewhere first
+  
+  **Example:** `"https://dev.to/lewiskori/..."`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+### Experience Collection
+
+Professional work experience entries.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="company" type="string" required>
+  Company or organization name
+  
+  **Example:** `"Acme Corp"`, `"Self-employed"`
+</ParamField>
+
+<ParamField path="website" type="string (URL)" required>
+  Company website URL
+  
+  **Example:** `"https://acmecorp.com"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="role" type="string" required>
+  Job title or role
+  
+  **Example:** `"Senior Software Engineer"`, `"CTO"`
+</ParamField>
+
+<ParamField path="period" type="string" required>
+  Employment period as a string
+  
+  **Example:** `"Jan 2020 - Present"`, `"2018-2020"`
+</ParamField>
+
+<ParamField path="order" type="number" required>
+  Numeric order for sorting (lower numbers first)
+  
+  **Example:** `1`, `2`, `3`
+  
+  **Usage:** Used to control display order of experience entries
+</ParamField>
+
+### Projects Collection
+
+Portfolio projects showcase.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="title" type="string" required>
+  Project name
+  
+  **Example:** `"E-commerce Platform"`, `"API Gateway"`
+</ParamField>
+
+<ParamField path="tech" type="string[]" required>
+  Array of technologies used
+  
+  **Example:** `["React", "Node.js", "PostgreSQL"]`
+  
+  **Validation:** `z.array(z.string())`
+</ParamField>
+
+<ParamField path="external_link" type="string (URL)" optional>
+  Optional live project URL
+  
+  **Example:** `"https://project.com"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="github_link" type="string (URL)" optional>
+  Optional GitHub repository URL
+  
+  **Example:** `"https://github.com/user/repo"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="app_store" type="string (URL)" optional>
+  Optional iOS App Store URL
+  
+  **Example:** `"https://apps.apple.com/..."`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="google_play" type="string (URL)" optional>
+  Optional Google Play Store URL
+  
+  **Example:** `"https://play.google.com/store/apps/..."`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="cover_image" type="string" optional>
+  Optional project cover image
+  
+  **Example:** `"/images/projects/project-cover.jpg"`
+</ParamField>
+
+<ParamField path="featured" type="boolean" optional>
+  Whether to feature this project prominently
+  
+  **Example:** `true`, `false`
+  
+  **Default:** `false` (if not specified)
+</ParamField>
+
+<ParamField path="year" type="number" required>
+  Year the project was completed or launched
+  
+  **Example:** `2024`, `2023`
+</ParamField>
+
+<ParamField path="made_at" type="string" optional>
+  Optional company or context where project was made
+  
+  **Example:** `"Acme Corp"`, `"Personal Project"`
+</ParamField>
+
+### Sponsors Collection
+
+Site sponsors and supporters.
+
+```typescript
+type: 'content'
+```
+
+<ParamField path="name" type="string" required>
+  Sponsor name or company
+  
+  **Example:** `"Acme Corp"`, `"John Doe"`
+</ParamField>
+
+<ParamField path="url" type="string (URL)" required>
+  Sponsor website URL
+  
+  **Example:** `"https://sponsor.com"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="twitter" type="string (URL)" optional>
+  Optional Twitter/X profile URL
+  
+  **Example:** `"https://twitter.com/sponsor"`
+  
+  **Validation:** `z.string().url()`
+</ParamField>
+
+<ParamField path="logo" type="string" optional>
+  Optional sponsor logo path
+  
+  **Example:** `"/images/sponsors/logo.svg"`
+</ParamField>
+
+<ParamField path="excerpt" type="string" required>
+  Brief description of the sponsor
+  
+  **Example:** `"Building the future of developer tools"`
+</ParamField>
+
+<ParamField path="is_featured" type="boolean" required>
+  Whether to feature this sponsor prominently
+  
+  **Example:** `true`, `false`
+</ParamField>
+
+## Complete Schema Definition
+
+```typescript
+import { file } from 'astro/loaders';
+import { defineCollection, z } from 'astro:content';
+
+export const collections = {
+  socials: defineCollection({
+    loader: file('src/data/socials.json'),
+    schema: z.object({
+      id: z.string(),
+      name: z.string(),
+      url: z.string().url(),
+      icon: z.string(),
+      ariaLabel: z.string(),
+    }),
+  }),
+  
+  books: defineCollection({
+    loader: file('src/data/books.json'),
+    schema: z.object({
+      id: z.string(),
+      title: z.string(),
+      author: z.string(),
+      image: z.string(),
+      description: z.string(),
+      link: z.string(),
+    }),
+  }),
+  
+  techStack: defineCollection({
+    loader: file('src/data/tech-stack.json'),
+    schema: z.object({
+      id: z.string(),
+      name: z.string(),
+      image: z.string(),
+      description: z.string(),
+      link: z.string().url(),
+    }),
+  }),
+  
+  desktopSetup: defineCollection({
+    loader: file('src/data/desktop-setup.json'),
+    schema: z.object({
+      id: z.string(),
+      name: z.string(),
+      image: z.string(),
+      description: z.string(),
+      link: z.string(),
+    }),
+  }),
+  
+  about: defineCollection({
+    type: 'content',
+  }),
+  
+  operatingNotes: defineCollection({
+    type: 'content',
+    schema: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      description: z.string(),
+      lastUpdated: z.coerce.date(),
+    }),
+  }),
+  
+  advisory: defineCollection({
+    type: 'content',
+    schema: z.object({
+      title: z.string(),
+      subtitle: z.string(),
+      description: z.string(),
+      lastUpdated: z.coerce.date(),
+      featuredImage: z.string().optional(),
+    }),
+  }),
+  
+  blog: defineCollection({
+    type: 'content',
+    schema: z.object({
+      title: z.string(),
+      author: z.string(),
+      tags: z.array(z.string()),
+      description: z.string(),
+      dateCreated: z.coerce.date(),
+      cover_image: z.string().optional(),
+      series: z.string().optional(),
+      sponsors: z.array(z.string()).optional(),
+      canonical_url: z.string().url().optional(),
+    }),
+  }),
+  
+  experience: defineCollection({
+    type: 'content',
+    schema: z.object({
+      company: z.string(),
+      website: z.string().url(),
+      role: z.string(),
+      period: z.string(),
+      order: z.number(),
+    }),
+  }),
+  
+  projects: defineCollection({
+    type: 'content',
+    schema: z.object({
+      title: z.string(),
+      tech: z.array(z.string()),
+      external_link: z.string().url().optional(),
+      github_link: z.string().url().optional(),
+      app_store: z.string().url().optional(),
+      google_play: z.string().url().optional(),
+      cover_image: z.string().optional(),
+      featured: z.boolean().optional(),
+      year: z.number(),
+      made_at: z.string().optional(),
+    }),
+  }),
+  
+  sponsors: defineCollection({
+    type: 'content',
+    schema: z.object({
+      name: z.string(),
+      url: z.string().url(),
+      twitter: z.string().url().optional(),
+      logo: z.string().optional(),
+      excerpt: z.string(),
+      is_featured: z.boolean(),
+    }),
+  }),
+};
+```
+
+## Usage Example
+
+Query content collections in your Astro pages:
+
+```astro
+---
+import { getCollection } from 'astro:content';
+
+// Get all blog posts
+const posts = await getCollection('blog');
+
+// Get featured projects
+const projects = await getCollection('projects', ({ data }) => {
+  return data.featured === true;
+});
+
+// Get socials
+const socials = await getCollection('socials');
+---
+
+<ul>
+  {posts.map(post => (
+    <li>{post.data.title}</li>
+  ))}
+</ul>
+```
+
+## Type Safety
+
+All schemas provide full TypeScript type safety:
+
+```typescript
+import type { CollectionEntry } from 'astro:content';
+
+// Typed blog post
+type BlogPost = CollectionEntry<'blog'>;
+
+// Access with autocomplete
+const post: BlogPost = await getEntry('blog', 'my-post');
+console.log(post.data.title); // ✓ Type-safe
+console.log(post.data.invalid); // ✗ TypeScript error
+```
+
+## Related Configuration
+
+- [Astro Configuration](/reference/astro-config) - Core Astro framework settings
+- [Site Configuration](/reference/site-config) - Site metadata and personal information

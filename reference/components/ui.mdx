@@ -1,0 +1,582 @@
+---
+title: "UI Components"
+description: "Icon components and UI primitives for consistent visual design"
+---
+
+UI components are low-level building blocks including icons and other interface primitives used throughout the site.
+
+## Icon Components
+
+All icon components share a consistent interface and styling approach.
+
+### Common Props
+
+All icon components accept the following prop:
+
+<ParamField path="class" type="string" default="varies by icon">
+  CSS classes to apply to the SVG element. Each icon has a sensible default size.
+</ParamField>
+
+### Common Features
+
+- SVG-based for sharp rendering at any size
+- Responsive to text color via `currentColor`
+- Optimized paths from standard icon libraries
+- Consistent sizing defaults
+- Accessible when used with proper ARIA labels
+
+---
+
+## Navigation & Action Icons
+
+<Accordion title="ArrowIcon">
+A diagonal arrow icon commonly used for links and CTAs indicating external navigation or forward movement.
+
+**Default size:** `w-4 h-4`
+
+**Usage:**
+```astro
+---
+import { ArrowIcon } from '@/components/ui/icons';
+---
+
+<a href="/projects">
+  View Projects
+  <ArrowIcon class="w-4 h-4" />
+</a>
+```
+
+**Features:**
+- Stroke-based rendering
+- 2px stroke width
+- Round line caps and joins
+- Points diagonally up-right
+</Accordion>
+
+<Accordion title="CheckIcon">
+A checkmark icon for success states and confirmations.
+
+**Default size:** `w-5 h-5`
+
+**Usage:**
+```astro
+---
+import { CheckIcon } from '@/components/ui/icons';
+---
+
+<div class="success-message">
+  <CheckIcon class="w-5 h-5 text-green-600" />
+  <span>Saved successfully!</span>
+</div>
+```
+</Accordion>
+
+<Accordion title="CopyIcon">
+A duplicate/copy icon for clipboard operations.
+
+**Default size:** `w-5 h-5`
+
+**Usage:**
+```astro
+---
+import { CopyIcon } from '@/components/ui/icons';
+---
+
+<button onclick="copyToClipboard()">
+  <CopyIcon class="w-4 h-4" />
+  Copy
+</button>
+```
+</Accordion>
+
+---
+
+## Social Media Icons
+
+All social icons default to `w-6 h-6` and use filled rendering for bold, recognizable branding.
+
+<Accordion title="GitHubIcon">
+GitHub logo icon.
+
+**Usage:**
+```astro
+---
+import { GitHubIcon } from '@/components/ui/icons';
+---
+
+<a href="https://github.com/username">
+  <GitHubIcon class="w-6 h-6" />
+</a>
+```
+
+**Path data:** Complete GitHub Octocat logo path
+</Accordion>
+
+<Accordion title="XIcon (Twitter)">
+X (formerly Twitter) logo icon.
+
+**Usage:**
+```astro
+---
+import { XIcon } from '@/components/ui/icons';
+---
+
+<a href="https://twitter.com/username">
+  <XIcon class="w-6 h-6" />
+</a>
+```
+
+**Path data:** Modern X logo design
+</Accordion>
+
+<Accordion title="LinkedInIcon">
+LinkedIn logo icon.
+
+**Usage:**
+```astro
+---
+import { LinkedInIcon } from '@/components/ui/icons';
+---
+
+<a href="https://linkedin.com/in/username">
+  <LinkedInIcon class="w-6 h-6" />
+</a>
+```
+
+**Path data:** Official LinkedIn logo
+</Accordion>
+
+<Accordion title="DevToIcon">
+Dev.to logo icon for developer community.
+
+**Usage:**
+```astro
+---
+import { DevToIcon } from '@/components/ui/icons';
+---
+
+<a href="https://dev.to/username">
+  <DevToIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="EmailIcon">
+Email envelope icon. Uses stroke rendering unlike other social icons.
+
+**Default size:** `w-6 h-6`
+
+**Usage:**
+```astro
+---
+import { EmailIcon } from '@/components/ui/icons';
+---
+
+<a href="mailto:email@example.com">
+  <EmailIcon class="w-6 h-6" />
+</a>
+```
+
+**Rendering:** Stroke-based with 2px width, round caps
+</Accordion>
+
+<Accordion title="FacebookIcon">
+Facebook logo icon.
+
+**Usage:**
+```astro
+---
+import { FacebookIcon } from '@/components/ui/icons';
+---
+
+<a href="https://facebook.com/username">
+  <FacebookIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="HackerNewsIcon">
+Hacker News logo icon.
+
+**Usage:**
+```astro
+---
+import { HackerNewsIcon } from '@/components/ui/icons';
+---
+
+<a href="https://news.ycombinator.com/user?id=username">
+  <HackerNewsIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="PinterestIcon">
+Pinterest logo icon.
+
+**Usage:**
+```astro
+---
+import { PinterestIcon } from '@/components/ui/icons';
+---
+
+<a href="https://pinterest.com/username">
+  <PinterestIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="RedditIcon">
+Reddit logo icon.
+
+**Usage:**
+```astro
+---
+import { RedditIcon } from '@/components/ui/icons';
+---
+
+<a href="https://reddit.com/u/username">
+  <RedditIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="TelegramIcon">
+Telegram logo icon.
+
+**Usage:**
+```astro
+---
+import { TelegramIcon } from '@/components/ui/icons';
+---
+
+<a href="https://t.me/username">
+  <TelegramIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+<Accordion title="WhatsAppIcon">
+WhatsApp logo icon.
+
+**Usage:**
+```astro
+---
+import { WhatsAppIcon } from '@/components/ui/icons';
+---
+
+<a href="https://wa.me/1234567890">
+  <WhatsAppIcon class="w-6 h-6" />
+</a>
+```
+</Accordion>
+
+---
+
+## Icon Usage Patterns
+
+### With Social Links
+
+Icons are commonly used with the SocialLink component:
+
+```astro
+---
+import { SocialLink } from '@/components/shared';
+import { GitHubIcon, XIcon, LinkedInIcon } from '@/components/ui/icons';
+---
+
+<div class="flex gap-4">
+  <SocialLink
+    name="github"
+    url="https://github.com/username"
+    icon="github-path-data"
+    ariaLabel="Visit my GitHub"
+  />
+  <!-- More social links -->
+</div>
+```
+
+### With Buttons
+
+Icons enhance button actions:
+
+```astro
+---
+import { ArrowIcon } from '@/components/ui/icons';
+---
+
+<button class="btn-primary">
+  Continue
+  <ArrowIcon class="w-4 h-4 ml-2 group-hover:translate-x-1 transition" />
+</button>
+```
+
+### With Notifications
+
+Icons provide visual context:
+
+```astro
+---
+import { CheckIcon } from '@/components/ui/icons';
+---
+
+<div class="notification success">
+  <CheckIcon class="w-5 h-5 text-green-600" />
+  <span>Changes saved successfully</span>
+</div>
+```
+
+---
+
+## Icon Customization
+
+### Size Variants
+
+Common size classes for icons:
+
+<CodeGroup>
+```css Small
+w-4 h-4    /* 16px - Used in inline text, buttons */
+```
+
+```css Medium (Default)
+w-5 h-5    /* 20px - Standard UI elements */
+w-6 h-6    /* 24px - Social icons, larger buttons */
+```
+
+```css Large
+w-8 h-8    /* 32px - Featured icons */
+w-10 h-10  /* 40px - Hero sections */
+```
+</CodeGroup>
+
+### Color Variants
+
+Icons inherit color from parent or can be colored directly:
+
+```astro
+<!-- Inherit from parent -->
+<a class="text-primary">
+  <GitHubIcon class="w-6 h-6" />
+</a>
+
+<!-- Direct color -->
+<EmailIcon class="w-6 h-6 text-blue-600" />
+
+<!-- With opacity -->
+<XIcon class="w-6 h-6 text-foreground/60" />
+```
+
+### Animation
+
+Icons can be animated with Tailwind utilities:
+
+```astro
+<!-- Hover translate -->
+<ArrowIcon class="transition-transform group-hover:translate-x-1" />
+
+<!-- Hover rotate -->
+<button class="group">
+  <svg class="transition-transform group-hover:rotate-12">
+    <!-- icon path -->
+  </svg>
+</button>
+
+<!-- Hover scale -->
+<GitHubIcon class="transition-transform hover:scale-110" />
+
+<!-- Spin animation -->
+<svg class="animate-spin">
+  <!-- loading icon -->
+</svg>
+```
+
+---
+
+## Icon Structure
+
+All icon components follow this structure:
+
+```astro
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'w-6 h-6' } = Astro.props;
+---
+
+<svg 
+  class={className} 
+  fill='currentColor' 
+  viewBox='0 0 24 24'
+>
+  <path d='M...' />
+</svg>
+```
+
+### Key Attributes
+
+<ParamField path="class" type="string">
+  Accepts any Tailwind or custom CSS classes for sizing and styling
+</ParamField>
+
+<ParamField path="fill" type="string">
+  Usually `currentColor` to inherit parent text color. Some icons use `none` for stroke-based rendering.
+</ParamField>
+
+<ParamField path="stroke" type="string">
+  Used in stroke-based icons like ArrowIcon and EmailIcon. Also set to `currentColor`.
+</ParamField>
+
+<ParamField path="viewBox" type="string">
+  Standard `0 0 24 24` for consistent sizing across all icons
+</ParamField>
+
+---
+
+## Creating Custom Icons
+
+To add a new icon to the UI components:
+
+1. **Create the component file:**
+
+```astro
+---
+// src/components/ui/icons/MyIcon.astro
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'w-6 h-6' } = Astro.props;
+---
+
+<svg 
+  class={className} 
+  fill='currentColor' 
+  viewBox='0 0 24 24'
+>
+  <path d='YOUR_SVG_PATH_DATA' />
+</svg>
+```
+
+2. **Export from the icons barrel file:**
+
+```typescript
+// src/components/ui/icons/index.ts
+export { default as MyIcon } from './MyIcon.astro';
+```
+
+3. **Use in components:**
+
+```astro
+---
+import { MyIcon } from '@/components/ui/icons';
+---
+
+<MyIcon class="w-5 h-5" />
+```
+
+### Finding SVG Path Data
+
+Sources for icon paths:
+
+- [Heroicons](https://heroicons.com/) - Stroke and solid variants
+- [Simple Icons](https://simpleicons.org/) - Brand icons
+- [Lucide Icons](https://lucide.dev/) - Clean, consistent set
+- [Iconify](https://iconify.design/) - Massive icon collection
+
+### Optimization Tips
+
+- Use SVGO to optimize path data
+- Prefer `currentColor` for fill/stroke
+- Keep viewBox at `0 0 24 24` for consistency
+- Remove unnecessary attributes
+- Simplify complex paths when possible
+
+---
+
+## Icon Export Structure
+
+Icons are exported from the barrel file at:
+
+`~/workspace/source/src/components/ui/icons/index.ts`
+
+Current exports:
+
+```typescript
+export { default as ArrowIcon } from './ArrowIcon.astro';
+export { default as CheckIcon } from './CheckIcon.astro';
+export { default as CopyIcon } from './CopyIcon.astro';
+export { default as DevToIcon } from './DevToIcon.astro';
+export { default as EmailIcon } from './EmailIcon.astro';
+export { default as FacebookIcon } from './FacebookIcon.astro';
+export { default as GitHubIcon } from './GitHubIcon.astro';
+export { default as HackerNewsIcon } from './HackerNewsIcon.astro';
+export { default as LinkedInIcon } from './LinkedInIcon.astro';
+export { default as PinterestIcon } from './PinterestIcon.astro';
+export { default as RedditIcon } from './RedditIcon.astro';
+export { default as TelegramIcon } from './TelegramIcon.astro';
+export { default as WhatsAppIcon } from './WhatsAppIcon.astro';
+export { default as XIcon } from './XIcon.astro';
+```
+
+This allows for clean imports:
+
+```astro
+---
+import { 
+  GitHubIcon, 
+  LinkedInIcon, 
+  EmailIcon 
+} from '@/components/ui/icons';
+---
+```
+
+---
+
+## Best Practices
+
+<Accordion title="Accessibility">
+- Add `aria-label` to parent links/buttons
+- Use descriptive labels like "Visit my GitHub profile"
+- Don't rely on icons alone for meaning
+- Provide text alternatives when needed
+</Accordion>
+
+<Accordion title="Performance">
+- Icons are inline SVGs (no extra HTTP requests)
+- Small file size per icon
+- Rendered as part of the document
+- No JavaScript required
+</Accordion>
+
+<Accordion title="Consistency">
+- Use consistent sizing across similar elements
+- Maintain 24x24 viewBox for all custom icons
+- Use `currentColor` for theme compatibility
+- Follow the established component structure
+</Accordion>
+
+<Accordion title="Theming">
+All icons automatically adapt to theme changes:
+
+- Light theme: Inherits dark text colors
+- Dark theme: Inherits light text colors  
+- Retro theme: Works with custom theme colors
+- No additional CSS required
+</Accordion>
+
+---
+
+## Future UI Components
+
+The UI components directory is designed to accommodate:
+
+- **Button primitives** - Reusable button styles
+- **Input components** - Styled form inputs
+- **Badge components** - Labels and tags
+- **Avatar components** - User profile images
+- **Skeleton loaders** - Loading states
+- **Tooltip components** - Contextual help
+
+As your design system grows, add new primitives to maintain consistency across the application.

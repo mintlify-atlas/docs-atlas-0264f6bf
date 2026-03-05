@@ -1,0 +1,319 @@
+---
+title: 'Installation'
+description: 'Detailed installation and setup guide for Astro Portfolio v3'
+---
+
+This guide provides comprehensive instructions for installing and configuring your Astro Portfolio v3. Follow these steps to set up your development environment and understand the project structure.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed on your system:
+
+<CardGroup cols={2}>
+  <Card title="Node.js" icon="node-js">
+    **Version 18.14.1 or higher**
+    
+    Download from [nodejs.org](https://nodejs.org)
+  </Card>
+  
+  <Card title="Package Manager" icon="box">
+    **pnpm (recommended), npm, or yarn**
+    
+    Install pnpm: `npm install -g pnpm`
+  </Card>
+  
+  <Card title="Git" icon="git-branch">
+    **Latest stable version**
+    
+    Required for cloning the repository
+  </Card>
+  
+  <Card title="Text Editor" icon="code">
+    **VS Code recommended**
+    
+    With Astro extension for best experience
+  </Card>
+</CardGroup>
+
+<Note>
+  This project requires Node.js 18.14.1 or higher to support Astro v5 and modern JavaScript features.
+</Note>
+
+## Installation Methods
+
+<Steps>
+  <Step title="Clone the repository">
+    Start by cloning the repository from GitHub:
+
+    ```bash
+    git clone https://github.com/yourusername/astro-portfolio.git
+    cd astro-portfolio
+    ```
+
+    Alternatively, you can fork the repository first to create your own copy:
+
+    1. Visit the repository on GitHub
+    2. Click the "Fork" button
+    3. Clone your forked repository
+
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/astro-portfolio.git
+    cd astro-portfolio
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all required packages using your preferred package manager:
+
+    <CodeGroup>
+    ```bash pnpm (Recommended)
+    pnpm install
+    ```
+
+    ```bash npm
+    npm install
+    ```
+
+    ```bash yarn
+    yarn install
+    ```
+    </CodeGroup>
+
+    This will install the following core dependencies:
+
+    - **Astro** v5.16.15 - The web framework
+    - **Tailwind CSS** v4.1.18 - Utility-first CSS framework
+    - **@astrojs/cloudflare** v12.6.12 - Cloudflare Pages adapter
+    - **@astrojs/sitemap** v3.7.0 - Automatic sitemap generation
+    - **astro-expressive-code** v0.41.6 - Beautiful code syntax highlighting
+    - **sharp** v0.34.5 - High-performance image processing
+
+    <Note>
+      The installation process may take 2-3 minutes depending on your internet connection and system performance.
+    </Note>
+  </Step>
+
+  <Step title="Environment setup">
+    Create your environment configuration file:
+
+    ```bash
+    cp .env.example .env
+    ```
+
+    Open the `.env` file and configure the following variables:
+
+    ```bash .env
+    # Beehiiv Newsletter API Configuration
+    # Get your API credentials from https://developers.beehiiv.com/
+    BEEHIIV_PUBLICATION_ID=your_publication_id_here
+    BEEHIIV_API_KEY=your_api_key_here
+
+    # Google Tag Manager for Analytics
+    # Get your GTM ID from https://tagmanager.google.com/
+    GTM_ID=your_google_tag_manager_id_here
+    ```
+
+    ### Environment Variables Explained
+
+    | Variable | Required | Description |
+    | :------- | :------- | :---------- |
+    | `BEEHIIV_PUBLICATION_ID` | Optional | Your Beehiiv publication ID for newsletter integration |
+    | `BEEHIIV_API_KEY` | Optional | Your Beehiiv API key for newsletter subscriptions |
+    | `GTM_ID` | Optional | Google Tag Manager ID for analytics tracking |
+
+    <Warning>
+      **Never commit your `.env` file to version control!** The `.gitignore` file is already configured to exclude it, but always double-check before pushing code.
+    </Warning>
+
+    <Note>
+      All environment variables are optional. The site will function without them, but newsletter subscriptions and analytics tracking will be disabled.
+    </Note>
+  </Step>
+
+  <Step title="Verify installation">
+    Confirm everything is set up correctly by starting the development server:
+
+    ```bash
+    pnpm dev
+    ```
+
+    You should see output similar to:
+
+    ```bash
+    astro v5.16.15 ready in 1234 ms
+
+    ┃ Local    http://localhost:4321/
+    ┃ Network  use --host to expose
+    ```
+
+    Open your browser and navigate to **http://localhost:4321** to see your portfolio.
+  </Step>
+</Steps>
+
+## Project Structure Overview
+
+Understanding the project structure will help you navigate and customize your portfolio:
+
+```text
+/
+├── .github/                    # GitHub workflows and configuration
+├── public/                     # Static assets (images, fonts, etc.)
+│   └── projects/              # Project screenshots and media
+├── src/
+│   ├── assets/                # Optimized image assets
+│   │   ├── about-image.webp
+│   │   └── lewis-profile-no-bg.webp
+│   ├── components/            # Reusable Astro & React components
+│   │   ├── home/             # Homepage sections
+│   │   ├── navs/             # Navigation components
+│   │   ├── shared/           # Shared components
+│   │   └── ui/               # UI component library
+│   ├── content/              # Content Collections (markdown)
+│   │   ├── about/           # About page content
+│   │   ├── advisory/        # Advisory services
+│   │   ├── blog/            # Blog posts (30+ articles)
+│   │   ├── operatingNotes/  # Operating notes
+│   │   ├── projects/        # Project case studies
+│   │   └── sponsors/        # Sponsor information
+│   ├── data/                 # JSON data files
+│   │   ├── books.json       # Reading list
+│   │   ├── desktop-setup.json
+│   │   ├── experience.json  # Work experience
+│   │   ├── socials.json     # Social media links
+│   │   └── tech-stack.json  # Tools and technologies
+│   ├── layouts/              # Page layouts
+│   │   ├── BlogLayout.astro
+│   │   └── Layout.astro
+│   ├── pages/                # File-based routing
+│   │   ├── index.astro      # Homepage
+│   │   ├── about.astro
+│   │   ├── projects.astro
+│   │   ├── blog/
+│   │   └── api/             # API endpoints
+│   ├── lib/                  # Utility functions
+│   ├── styles/               # Global CSS
+│   ├── utils/                # Helper utilities
+│   └── config.ts             # Site configuration
+├── astro.config.mjs          # Astro configuration
+├── tailwind.config.js        # Tailwind CSS configuration
+├── tsconfig.json             # TypeScript configuration
+└── package.json              # Project dependencies
+```
+
+### Key Directories
+
+<CardGroup cols={2}>
+  <Card title="src/content/" icon="file-text">
+    **Content Collections**
+    
+    Markdown files for blog posts, projects, and other content. Uses Astro's Content Collections API.
+  </Card>
+  
+  <Card title="src/components/" icon="puzzle-piece">
+    **Components**
+    
+    Reusable Astro and React components including UI library, navigation, and page sections.
+  </Card>
+  
+  <Card title="src/pages/" icon="browser">
+    **Routes**
+    
+    File-based routing. Each file becomes a route. Includes dynamic routes for blog posts.
+  </Card>
+  
+  <Card title="src/data/" icon="database">
+    **JSON Data**
+    
+    Structured data files for experience, books, tech stack, and social links.
+  </Card>
+</CardGroup>
+
+## Configuration Files
+
+### astro.config.mjs
+
+The main Astro configuration file includes:
+
+```javascript astro.config.mjs
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import expressiveCode from 'astro-expressive-code';
+import sitemap from '@astrojs/sitemap';
+import cloudflare from '@astrojs/cloudflare';
+
+export default defineConfig({
+  output: 'server',
+  adapter: cloudflare(),
+  site: 'https://lewiskori.com',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'es', 'fr', 'de'],
+  },
+  // ... more configuration
+});
+```
+
+Key configuration features:
+- **Output mode**: Server-side rendering (SSR) with Cloudflare adapter
+- **i18n support**: Multi-language infrastructure (English, Spanish, French, German)
+- **Integrations**: Expressive Code for syntax highlighting, Sitemap generation
+- **Vite plugins**: Tailwind CSS v4 integration
+
+### src/config.ts
+
+Site-wide configuration for personal information:
+
+```typescript src/config.ts
+export const siteConfig = {
+  name: 'Lewis Kori',
+  title: 'Lewis Kori – Building Products, Systems, and Leverage',
+  url: 'https://lewiskori.com',
+  description: 'Entrepreneur and product builder...',
+  location: 'Kenya',
+  email: 'your-email@example.com',
+  // ... more settings
+};
+```
+
+<Note>
+  Update `src/config.ts` with your own personal information, social links, and site metadata before deploying.
+</Note>
+
+## Common Installation Issues
+
+<Warning>
+  **Module not found errors**: Make sure you've run `pnpm install` and all dependencies are installed correctly. Try deleting `node_modules` and running install again.
+</Warning>
+
+<Warning>
+  **Port 4321 already in use**: If port 4321 is occupied, you can specify a different port: `pnpm dev --port 3000`
+</Warning>
+
+<Warning>
+  **Sharp installation fails**: On some systems, sharp may require additional build tools. Install build tools for your OS:
+  - **Windows**: `npm install --global windows-build-tools`
+  - **macOS**: Install Xcode Command Line Tools
+  - **Linux**: Install build-essential package
+</Warning>
+
+## Next Steps
+
+Now that you have everything installed:
+
+<CardGroup cols={2}>
+  <Card title="Customize Your Site" icon="palette" href="/customization/site-config">
+    Update content, styling, and components to make it your own
+  </Card>
+  
+  <Card title="Configure Integrations" icon="plug" href="/reference/astro-config">
+    Set up newsletter, analytics, and other third-party services
+  </Card>
+  
+  <Card title="Add Content" icon="pencil" href="/content/blog-posts">
+    Learn how to create blog posts, projects, and other content
+  </Card>
+  
+  <Card title="Deploy" icon="rocket" href="/deployment/cloudflare-pages">
+    Deploy your portfolio to Cloudflare Pages or other platforms
+  </Card>
+</CardGroup>

@@ -1,0 +1,652 @@
+---
+title: Content Collections
+description: Managing content with Astro's Content Collections API and Zod schemas
+---
+
+## Overview
+
+Astro Portfolio v3 uses Astro's Content Collections API to manage all content with type safety and validation. Content is organized into collections, each with its own schema defined using Zod.
+
+<Note>
+All content collections are defined in `~/workspace/source/src/content.config.ts` with their schemas and validation rules.
+</Note>
+
+## Content Collections Types
+
+The project uses two types of content collections:
+
+1. **Content-based collections** - Store Markdown/MDX files with frontmatter
+2. **Data-based collections** - Load JSON files using Astro's file loader
+
+## Available Collections
+
+<Tabs>
+  <Tab title="Blog">
+    ### Blog Collection
+    
+    The blog collection stores all blog posts as Markdown files.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:74-87
+    const blog = defineCollection({
+      type: 'content',
+      schema: z.object({
+        title: z.string(),
+        author: z.string(),
+        tags: z.array(z.string()),
+        description: z.string(),
+        dateCreated: z.coerce.date(),
+        cover_image: z.string().optional(),
+        series: z.string().optional(),
+        sponsors: z.array(z.string()).optional(),
+        canonical_url: z.string().url().optional(),
+      }),
+    });
+    ```
+    
+    **Example Blog Post:**
+    
+    ```markdown
+    ---
+    title: AI Is Not Replacing You. It's Reshaping How You Think.
+    author: Lewis Kori
+    tags: ["artificial intelligence", "software engineering", "ai agents"]
+    series: Human + AI
+    description: A software engineer reflects on how AI agents are reshaping engineering work
+    dateCreated: 2026-02-17
+    sponsors: ["Scraper API"]
+    canonical_url: https://example.com/original-post
+    cover_image: /images/ai-article.jpg
+    ---
+    
+    When AI started writing decent code, I did not feel excitement...
+    ```
+    
+    **Location:** `src/content/blog/`
+    
+    **Usage:**
+    
+    ```astro
+    ---
+    import { getCollection } from 'astro:content';
+    
+    const blogPosts = await getCollection('blog');
+    const sortedPosts = blogPosts.sort((a, b) => 
+      b.data.dateCreated.valueOf() - a.data.dateCreated.valueOf()
+    );
+    ---
+    
+    {sortedPosts.map(post => (
+      <article>
+        <h2>{post.data.title}</h2>
+        <p>{post.data.description}</p>
+      </article>
+    ))}
+    ```
+  </Tab>
+  
+  <Tab title="Projects">
+    ### Projects Collection
+    
+    Showcases portfolio projects with metadata and links.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:100-114
+    const projects = defineCollection({
+      type: 'content',
+      schema: z.object({
+        title: z.string(),
+        tech: z.array(z.string()),
+        external_link: z.string().url().optional(),
+        github_link: z.string().url().optional(),
+        app_store: z.string().url().optional(),
+        google_play: z.string().url().optional(),
+        cover_image: z.string().optional(),
+        featured: z.boolean().optional(),
+        year: z.number(),
+        made_at: z.string().optional(),
+      }),
+    });
+    ```
+    
+    **Example Project:**
+    
+    ```markdown
+    ---
+    title: E-commerce Platform
+    tech: ["Next.js", "TypeScript", "Stripe", "Tailwind CSS"]
+    external_link: https://example-shop.com
+    github_link: https://github.com/user/ecommerce
+    cover_image: /projects/ecommerce-cover.jpg
+    featured: true
+    year: 2026
+    made_at: Freelance
+    ---
+    
+    A full-featured e-commerce platform with payment processing...
+    ```
+    
+    **Location:** `src/content/projects/`
+    
+    **Filtering Featured Projects:**
+    
+    ```astro
+    ---
+    import { getCollection } from 'astro:content';
+    
+    const allProjects = await getCollection('projects');
+    const featuredProjects = allProjects.filter(p => p.data.featured);
+    ---
+    ```
+  </Tab>
+  
+  <Tab title="Experience">
+    ### Experience Collection
+    
+    Work experience entries for the portfolio.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:89-98
+    const experience = defineCollection({
+      type: 'content',
+      schema: z.object({
+        company: z.string(),
+        website: z.string().url(),
+        role: z.string(),
+        period: z.string(),
+        order: z.number(),
+      }),
+    });
+    ```
+    
+    **Example Experience Entry:**
+    
+    ```markdown
+    ---
+    company: Acme Corporation
+    website: https://acme.com
+    role: Senior Software Engineer
+    period: "2024 - Present"
+    order: 1
+    ---
+    
+    Led the development of microservices architecture...
+    ```
+    
+    **Location:** `src/content/experience/`
+    
+    **Ordering Entries:**
+    
+    ```astro
+    ---
+    import { getCollection } from 'astro:content';
+    
+    const experiences = await getCollection('experience');
+    const sortedExperiences = experiences.sort((a, b) => 
+      a.data.order - b.data.order
+    );
+    ---
+    ```
+  </Tab>
+  
+  <Tab title="Advisory & Notes">
+    ### Advisory Collection
+    
+    Advisory services and offerings.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:63-72
+    const advisory = defineCollection({
+      type: 'content',
+      schema: z.object({
+        title: z.string(),
+        subtitle: z.string(),
+        description: z.string(),
+        lastUpdated: z.coerce.date(),
+        featuredImage: z.string().optional(),
+      }),
+    });
+    ```
+    
+    **Location:** `src/content/advisory/`
+    
+    ### Operating Notes Collection
+    
+    Personal operating principles and notes.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:53-61
+    const operatingNotes = defineCollection({
+      type: 'content',
+      schema: z.object({
+        title: z.string(),
+        subtitle: z.string(),
+        description: z.string(),
+        lastUpdated: z.coerce.date(),
+      }),
+    });
+    ```
+    
+    **Location:** `src/content/operatingNotes/`
+    
+    ### About Collection
+    
+    About page content.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:49-51
+    const about = defineCollection({
+      type: 'content',
+    });
+    ```
+    
+    **Location:** `src/content/about/`
+    
+    <Note>
+    The about collection doesn't have a schema, allowing for flexible content structure.
+    </Note>
+  </Tab>
+  
+  <Tab title="Data Collections">
+    ### Sponsors Collection
+    
+    Information about sponsors and partners.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:116-126
+    const sponsors = defineCollection({
+      type: 'content',
+      schema: z.object({
+        name: z.string(),
+        url: z.string().url(),
+        twitter: z.string().url().optional(),
+        logo: z.string().optional(),
+        excerpt: z.string(),
+        is_featured: z.boolean(),
+      }),
+    });
+    ```
+    
+    **Location:** `src/content/sponsors/`
+    
+    ### Socials Collection (Data Loader)
+    
+    Social media links loaded from JSON.
+    
+    **Schema Definition:**
+    
+    ```typescript
+    // src/content.config.ts:4-13
+    import { file } from 'astro/loaders';
+    
+    const socials = defineCollection({
+      loader: file('src/data/socials.json'),
+      schema: z.object({
+        id: z.string(),
+        name: z.string(),
+        url: z.string().url(),
+        icon: z.string(),
+        ariaLabel: z.string(),
+      }),
+    });
+    ```
+    
+    **JSON Structure:**
+    
+    ```json
+    [
+      {
+        "id": "github",
+        "name": "github",
+        "url": "https://github.com/lewis-kori",
+        "icon": "M12 0c-6.626 0-12 5.373-12...",
+        "ariaLabel": "GitHub"
+      },
+      {
+        "id": "twitter",
+        "name": "twitter",
+        "url": "https://twitter.com/lewis_kihiu",
+        "icon": "M18.244 2.25h3.308l-7.227...",
+        "ariaLabel": "X (Twitter)"
+      }
+    ]
+    ```
+    
+    **Location:** `src/data/socials.json`
+    
+    ### Other Data Collections
+    
+    <Accordion title="Books, Tech Stack, and Desktop Setup">
+      **Books Collection:**
+      ```typescript
+      // src/content.config.ts:15-25
+      const books = defineCollection({
+        loader: file('src/data/books.json'),
+        schema: z.object({
+          id: z.string(),
+          title: z.string(),
+          author: z.string(),
+          image: z.string(),
+          description: z.string(),
+          link: z.string(),
+        }),
+      });
+      ```
+      
+      **Tech Stack Collection:**
+      ```typescript
+      // src/content.config.ts:27-36
+      const techStack = defineCollection({
+        loader: file('src/data/tech-stack.json'),
+        schema: z.object({
+          id: z.string(),
+          name: z.string(),
+          image: z.string(),
+          description: z.string(),
+          link: z.string().url(),
+        }),
+      });
+      ```
+      
+      **Desktop Setup Collection:**
+      ```typescript
+      // src/content.config.ts:38-47
+      const desktopSetup = defineCollection({
+        loader: file('src/data/desktop-setup.json'),
+        schema: z.object({
+          id: z.string(),
+          name: z.string(),
+          image: z.string(),
+          description: z.string(),
+          link: z.string(),
+        }),
+      });
+      ```
+    </Accordion>
+  </Tab>
+</Tabs>
+
+## Working with Content Collections
+
+### Fetching All Entries
+
+```astro
+---
+import { getCollection } from 'astro:content';
+
+// Get all entries from a collection
+const blogPosts = await getCollection('blog');
+const projects = await getCollection('projects');
+---
+```
+
+### Fetching a Single Entry
+
+```astro
+---
+import { getEntry } from 'astro:content';
+
+// Get a specific entry by ID
+const aboutContent = await getEntry('about', 'about-content');
+
+// Render markdown content
+const { Content } = await aboutContent.render();
+---
+
+<Content />
+```
+
+### Filtering Collections
+
+```astro
+---
+import { getCollection } from 'astro:content';
+
+// Filter by a condition
+const featuredProjects = await getCollection('projects', (project) => {
+  return project.data.featured === true;
+});
+
+// Filter by tag
+const aiPosts = await getCollection('blog', (post) => {
+  return post.data.tags.includes('artificial intelligence');
+});
+---
+```
+
+### Sorting Collections
+
+```astro
+---
+import { getCollection } from 'astro:content';
+
+const blogPosts = await getCollection('blog');
+
+// Sort by date (newest first)
+const sortedPosts = blogPosts.sort((a, b) => 
+  b.data.dateCreated.valueOf() - a.data.dateCreated.valueOf()
+);
+
+// Sort by order field
+const experiences = await getCollection('experience');
+const orderedExperiences = experiences.sort((a, b) => 
+  a.data.order - b.data.order
+);
+---
+```
+
+## Adding New Content
+
+### Adding a Blog Post
+
+1. Create a new Markdown file in `src/content/blog/`:
+
+```markdown
+---
+title: My New Blog Post
+author: Your Name
+tags: ["web development", "astro"]
+description: A brief description of the post
+dateCreated: 2026-03-05
+---
+
+Your blog post content here...
+```
+
+2. The post will automatically be available through the blog collection
+
+### Adding a Project
+
+1. Create a new Markdown file in `src/content/projects/`:
+
+```markdown
+---
+title: My Awesome Project
+tech: ["React", "Node.js", "MongoDB"]
+github_link: https://github.com/username/project
+featured: true
+year: 2026
+---
+
+Project description and details...
+```
+
+### Adding Data to JSON Collections
+
+Edit the corresponding JSON file in `src/data/`:
+
+```json
+{
+  "id": "unique-id",
+  "name": "Item Name",
+  "description": "Description",
+  "link": "https://example.com"
+}
+```
+
+## Type Safety
+
+Content Collections provide full TypeScript support:
+
+```typescript
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+// Type-safe blog post
+type BlogPost = CollectionEntry<'blog'>;
+
+const posts = await getCollection('blog');
+// posts is typed as BlogPost[]
+
+posts.forEach((post: BlogPost) => {
+  console.log(post.data.title); // ✓ Type-safe
+  console.log(post.data.invalidField); // ✗ TypeScript error
+});
+```
+
+## Generating Dynamic Routes
+
+Use content collections to generate pages:
+
+```astro
+---
+// src/pages/blog/[slug]/index.astro
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const blogPosts = await getCollection('blog');
+  
+  return blogPosts.map(post => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<article>
+  <h1>{post.data.title}</h1>
+  <p>By {post.data.author} on {post.data.dateCreated}</p>
+  <Content />
+</article>
+```
+
+## Schema Validation
+
+Zod schemas ensure data integrity:
+
+```typescript
+// If you try to add invalid data:
+{
+  title: "Post Title",
+  dateCreated: "invalid date", // ✗ Will fail validation
+  tags: "not an array",        // ✗ Will fail validation
+}
+
+// Valid data:
+{
+  title: "Post Title",         // ✓ String
+  dateCreated: "2026-03-05",   // ✓ Coerced to Date
+  tags: ["tag1", "tag2"],      // ✓ Array of strings
+}
+```
+
+## Advanced Techniques
+
+### Querying by Series
+
+```astro
+---
+import { getCollection } from 'astro:content';
+
+const seriesName = "Human + AI";
+const seriesPosts = await getCollection('blog', (post) => {
+  return post.data.series === seriesName;
+});
+---
+```
+
+### Using Content in Components
+
+```astro
+---
+// src/components/LatestPosts.astro
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const latestPosts = allPosts
+  .sort((a, b) => b.data.dateCreated.valueOf() - a.data.dateCreated.valueOf())
+  .slice(0, 3);
+---
+
+<section>
+  <h2>Latest Posts</h2>
+  {latestPosts.map(post => (
+    <article>
+      <h3>{post.data.title}</h3>
+      <p>{post.data.description}</p>
+      <a href={`/blog/${post.id}`}>Read more</a>
+    </article>
+  ))}
+</section>
+```
+
+### Rendering MDX Components
+
+If using MDX, you can pass components to the renderer:
+
+```astro
+---
+import { getEntry } from 'astro:content';
+import CustomComponent from '@/components/CustomComponent.astro';
+
+const entry = await getEntry('blog', 'my-mdx-post');
+const { Content } = await entry.render();
+---
+
+<Content components={{ CustomComponent }} />
+```
+
+## Best Practices
+
+<Accordion title="Content Collections Best Practices">
+  1. **Use strict schemas** - Define all required fields explicitly
+  2. **Leverage Zod coercion** - Use `z.coerce.date()` for date fields
+  3. **Keep collections focused** - Don't mix unrelated content types
+  4. **Use optional fields wisely** - Mark fields as optional only when necessary
+  5. **Validate URLs** - Use `z.string().url()` for URL fields
+  6. **Sort consistently** - Always sort collections before rendering
+  7. **Cache collection queries** - Queries are cached during build
+  8. **Use TypeScript types** - Leverage `CollectionEntry` for type safety
+</Accordion>
+
+## Related Pages
+
+<CardGroup cols={2}>
+  <Card title="Project Structure" icon="sitemap" href="/features/project-structure">
+    See where content files are located
+  </Card>
+  
+  <Card title="Components" icon="puzzle-piece" href="/features/components">
+    Learn how components use content collections
+  </Card>
+  
+  <Card title="i18n" icon="globe" href="/features/i18n">
+    Understand internationalized content
+  </Card>
+</CardGroup>

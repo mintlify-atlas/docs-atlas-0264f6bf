@@ -1,0 +1,275 @@
+---
+title: "Astro Configuration"
+description: "Complete reference for the Astro configuration file (astro.config.mjs)"
+---
+
+This page documents the complete Astro configuration used in the portfolio site. The configuration is defined in `astro.config.mjs` at the project root.
+
+## Overview
+
+The Astro configuration sets up server-side rendering with Cloudflare, internationalization, experimental font optimization, environment variables, and integrations for code highlighting and sitemap generation.
+
+```javascript
+// astro.config.mjs location
+~/workspace/source/astro.config.mjs
+```
+
+## Core Configuration
+
+<ParamField path="output" type="string" default="server">
+  Specifies the output mode for the site. Set to `"server"` to enable server-side rendering (SSR).
+  
+  **Value:** `"server"`
+</ParamField>
+
+<ParamField path="adapter" type="function" default="cloudflare()">
+  The deployment adapter for SSR. Uses `@astrojs/cloudflare` adapter for deploying to Cloudflare Pages/Workers.
+  
+  **Value:** `cloudflare()`
+  
+  **Import:** `import cloudflare from '@astrojs/cloudflare'`
+</ParamField>
+
+<ParamField path="site" type="string" required>
+  The public URL of your deployed site. Used for generating canonical URLs and sitemaps.
+  
+  **Value:** `"https://lewiskori.com"`
+</ParamField>
+
+## Experimental Features
+
+<ParamField path="experimental.fonts" type="array">
+  Experimental font optimization feature that automatically loads and optimizes web fonts.
+  
+  <Expandable title="Font Configuration">
+    <ResponseField name="provider" type="fontProviders.google()">
+      Font provider service. Uses Google Fonts provider.
+    </ResponseField>
+    
+    <ResponseField name="name" type="string">
+      Font family name: `"Inter"`
+    </ResponseField>
+    
+    <ResponseField name="cssVariable" type="string">
+      CSS custom property for the font: `"--font-inter"`
+    </ResponseField>
+    
+    <ResponseField name="fallbacks" type="array">
+      Fallback font stack: `["sans-serif"]`
+    </ResponseField>
+    
+    <ResponseField name="display" type="string">
+      Font display strategy: `"swap"` (shows fallback font while web font loads)
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+## Environment Variables
+
+<ParamField path="env.schema" type="object">
+  Defines type-safe environment variables with validation and context specifications.
+  
+  <Expandable title="Environment Variable Schema">
+    <ResponseField name="BEEHIIV_PUBLICATION_ID" type="string">
+      Beehiiv publication identifier for newsletter integration.
+      
+      - **Context:** `server` (server-side only)
+      - **Access:** `secret` (treated as sensitive data)
+      - **Default:** `"abc"`
+    </ResponseField>
+    
+    <ResponseField name="BEEHIIV_API_KEY" type="string">
+      API key for Beehiiv newsletter service authentication.
+      
+      - **Context:** `server` (server-side only)
+      - **Access:** `secret` (treated as sensitive data)
+      - **Default:** `""` (empty string)
+    </ResponseField>
+    
+    <ResponseField name="GTM_ID" type="string">
+      Google Tag Manager container ID for analytics tracking.
+      
+      - **Context:** `client` (client-side accessible)
+      - **Access:** `public` (publicly visible)
+      - **Default:** `""` (empty string)
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+## Internationalization (i18n)
+
+<ParamField path="i18n" type="object">
+  Configuration for multi-language support across the site.
+  
+  <Expandable title="i18n Settings">
+    <ResponseField name="defaultLocale" type="string">
+      Default language for the site: `"en"` (English)
+    </ResponseField>
+    
+    <ResponseField name="locales" type="array">
+      Supported language codes: `["en", "es", "fr", "de"]`
+      
+      - `en` - English
+      - `es` - Spanish
+      - `fr` - French
+      - `de` - German
+    </ResponseField>
+    
+    <ResponseField name="routing.prefixDefaultLocale" type="boolean">
+      Whether to prefix default locale in URLs: `false`
+      
+      When `false`, English URLs are `/about` instead of `/en/about`
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+## Vite Configuration
+
+<ParamField path="vite.plugins" type="array">
+  Vite plugins for build tooling and development server.
+  
+  **Plugins:**
+  - `tailwindcss()` - TailwindCSS Vite plugin for styling
+  
+  **Import:** `import tailwindcss from '@tailwindcss/vite'`
+</ParamField>
+
+## Integrations
+
+### Expressive Code
+
+<ParamField path="integrations[0]" type="expressiveCode">
+  Syntax highlighting integration for code blocks with advanced features.
+  
+  **Import:** `import expressiveCode from 'astro-expressive-code'`
+  
+  <Expandable title="Configuration">
+    <ResponseField name="themes" type="array">
+      Code block theme: `["aurora-x"]`
+      
+      Uses the Aurora X theme for syntax highlighting.
+    </ResponseField>
+  </Expandable>
+</ParamField>
+
+### Sitemap
+
+<ParamField path="integrations[1]" type="sitemap">
+  Automatic XML sitemap generation for SEO with custom priority rules.
+  
+  **Import:** `import sitemap from '@astrojs/sitemap'`
+  
+  <Expandable title="Default Configuration">
+    <ResponseField name="changefreq" type="string">
+      Default change frequency: `"weekly"`
+    </ResponseField>
+    
+    <ResponseField name="priority" type="number">
+      Default priority: `0.7`
+    </ResponseField>
+    
+    <ResponseField name="lastmod" type="Date">
+      Last modification date: `new Date()`
+    </ResponseField>
+  </Expandable>
+  
+  <Expandable title="Custom Priority Rules">
+    The `serialize` function customizes sitemap entries based on URL patterns:
+    
+    **Homepage** (`/`)
+    - Change frequency: `daily`
+    - Priority: `1.0`
+    
+    **Blog Posts** (`/blog/[slug]/`)
+    - Change frequency: `weekly`
+    - Priority: `0.8`
+    
+    **Main Pages** (`/about`, `/contact`, `/projects`, `/advisory`, `/operating-notes`)
+    - Change frequency: `monthly`
+    - Priority: `0.9`
+    
+    **Blog Index** (`/blog/`)
+    - Change frequency: `daily`
+    - Priority: `0.9`
+    
+    **Resources** (`/resources/`)
+    - Change frequency: `monthly`
+    - Priority: `0.6`
+  </Expandable>
+</ParamField>
+
+## Complete Configuration
+
+```javascript
+import { defineConfig, envField, fontProviders } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import expressiveCode from 'astro-expressive-code';
+import sitemap from '@astrojs/sitemap';
+import cloudflare from '@astrojs/cloudflare';
+
+const SITE_URL = 'https://lewiskori.com';
+
+export default defineConfig({
+  output: 'server',
+  adapter: cloudflare(),
+  site: SITE_URL,
+  experimental: {
+    fonts: [
+      {
+        provider: fontProviders.google(),
+        name: 'Inter',
+        cssVariable: '--font-inter',
+        fallbacks: ['sans-serif'],
+        display: 'swap',
+      },
+    ],
+  },
+  env: {
+    schema: {
+      BEEHIIV_PUBLICATION_ID: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'abc',
+      }),
+      BEEHIIV_API_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: '',
+      }),
+      GTM_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        default: '',
+      }),
+    },
+  },
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'es', 'fr', 'de'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  integrations: [
+    expressiveCode({
+      themes: ['aurora-x'],
+    }),
+    sitemap({
+      changefreq: 'weekly',
+      priority: 0.7,
+      lastmod: new Date(),
+      serialize(item) {
+        // Custom priority logic...
+      },
+    }),
+  ],
+});
+```
+
+## Related Configuration
+
+- [Site Configuration](/reference/site-config) - Site metadata and personal information
+- [Content Schema](/reference/content-schema) - Content collections schema definitions

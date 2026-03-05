@@ -1,0 +1,163 @@
+---
+title: 'Site Configuration'
+description: 'Learn how to configure your Astro Portfolio site settings'
+icon: 'gear'
+---
+
+## Overview
+
+The site configuration is managed through the `src/config.ts` file, which exports a `siteConfig` object containing all the essential information about your portfolio site.
+
+## SiteConfig Interface
+
+The configuration object follows the `SiteConfig` interface with the following structure:
+
+```typescript src/config.ts
+export interface SiteConfig {
+  name: string;
+  title: string;
+  description: string;
+  tagline: string;
+  authorDescription: string;
+  avatar: ImageMetadata;
+  profileImage: ImageMetadata;
+  url: string;
+  location: string;
+  email: string;
+  phone: string;
+}
+```
+
+## Configuration Fields
+
+<ParamField path="name" type="string" required>
+  Your name or brand name displayed throughout the site
+  
+  **Example:** `'Lewis Kori'`
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  The main page title used for SEO and browser tabs
+  
+  **Example:** `'Lewis Kori – Building Products, Systems, and Leverage'`
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  A brief description of your site used for SEO meta tags
+  
+  **Example:** `'Entrepreneur and product builder working at the intersection of technology, capital, and trust.'`
+</ParamField>
+
+<ParamField path="tagline" type="string" required>
+  A short tagline that appears on your homepage
+  
+  **Example:** `'Building Products, Systems and Companies That Endure'`
+</ParamField>
+
+<ParamField path="authorDescription" type="string" required>
+  A longer description about yourself used in structured data and author sections
+  
+  **Example:** `'I am an entrepreneur and technologist focused on building scalable digital products...'`
+</ParamField>
+
+<ParamField path="avatar" type="ImageMetadata" required>
+  The avatar image displayed in the About section
+  
+  Import from assets: `import aboutImage from '@/assets/about-image.webp'`
+</ParamField>
+
+<ParamField path="profileImage" type="ImageMetadata" required>
+  The profile image used in various sections of the site
+  
+  Import from assets: `import profileImage from '@/assets/lewis-profile-no-bg.webp'`
+</ParamField>
+
+<ParamField path="url" type="string" required>
+  Your site's primary URL used for canonical links and structured data
+  
+  **Example:** `'https://lewiskori.com'`
+</ParamField>
+
+<ParamField path="location" type="string" required>
+  Your location displayed in contact information
+  
+  **Example:** `'Kenya'`
+</ParamField>
+
+<ParamField path="email" type="string" required>
+  Your contact email address
+  
+  **Example:** `'n8tocd0jy@mozmail.com'`
+</ParamField>
+
+<ParamField path="phone" type="string" required>
+  Your contact phone number
+  
+  **Example:** `'+254 712 345678'`
+</ParamField>
+
+## Example Configuration
+
+Here's the complete example from the source code:
+
+```typescript src/config.ts
+import aboutImage from '@/assets/about-image.webp';
+import profileImage from '@/assets/lewis-profile-no-bg.webp';
+
+export const siteConfig: SiteConfig = {
+  name: 'Lewis Kori',
+  title: 'Lewis Kori – Building Products, Systems, and Leverage',
+  url: 'https://lewiskori.com',
+  description:
+    'Entrepreneur and product builder working at the intersection of technology, capital, and trust. Building platforms, advising institutions, and exploring how systems scale.',
+  tagline: 'Building Products, Systems and Companies That Endure',
+  authorDescription:
+    'I am an entrepreneur and technologist focused on building scalable digital products, trusted platforms and businesses designed for long-term impact. My work spans product development, venture building and advisory across technology-driven markets.',
+  avatar: aboutImage,
+  location: 'Kenya',
+  email: 'n8tocd0jy@mozmail.com',
+  phone: '+254 712 345678',
+  profileImage: profileImage,
+};
+```
+
+## How to Customize
+
+<Steps>
+  <Step title="Open the config file">
+    Navigate to `src/config.ts` in your project
+  </Step>
+  
+  <Step title="Update your information">
+    Modify the `siteConfig` object with your personal information
+  </Step>
+  
+  <Step title="Add your images">
+    Place your avatar and profile images in the `src/assets/` directory and update the imports
+  </Step>
+  
+  <Step title="Save and restart">
+    Save the file and restart your dev server to see the changes
+  </Step>
+</Steps>
+
+<Note>
+  Make sure to use optimized image formats like WebP for better performance. The recommended size for avatar images is 800x800px.
+</Note>
+
+## Using Config Values
+
+The `siteConfig` object is imported and used throughout the site. Here's how it's typically used:
+
+```astro
+---
+import { siteConfig } from '@/config';
+---
+
+<h1>{siteConfig.name}</h1>
+<p>{siteConfig.tagline}</p>
+```
+
+<Warning>
+  Changing the `url` field after deployment may affect SEO. Make sure it matches your production domain.
+</Warning>

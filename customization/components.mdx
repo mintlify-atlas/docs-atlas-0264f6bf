@@ -1,0 +1,404 @@
+---
+title: 'Customizing Components'
+description: 'Learn how to modify and extend the Astro components in your portfolio'
+icon: 'cube'
+---
+
+## Overview
+
+Astro Portfolio v3 includes a collection of reusable components organized into different categories. This guide will help you understand and customize these components to match your needs.
+
+## Component Organization
+
+Components are organized in the following structure:
+
+```
+src/components/
+├── home/          # Homepage-specific components
+├── navs/          # Navigation components
+├── shared/        # Reusable shared components
+└── ui/            # UI elements and icons
+```
+
+## Shared Components
+
+These are the most commonly customized components that appear throughout the site.
+
+<Tabs>
+  <Tab title="SectionHeader">
+    A reusable section header component with title and subtitle.
+    
+    ### Props
+    
+    <ParamField path="title" type="string" required>
+      The main heading text
+    </ParamField>
+    
+    <ParamField path="subtitle" type="string" required>
+      The description text below the heading
+    </ParamField>
+    
+    <ParamField path="accentColor" type="'primary' | 'secondary'" default="'primary'">
+      The color of the accent bar
+    </ParamField>
+    
+    ### Usage
+    
+    ```astro
+    ---
+    import { SectionHeader } from '@/components/shared';
+    ---
+    
+    <SectionHeader 
+      title="About Me" 
+      subtitle="Learn more about my journey"
+      accentColor="secondary"
+    />
+    ```
+    
+    ### Customization Example
+    
+    Modify `src/components/shared/SectionHeader.astro` to change the layout:
+    
+    ```astro
+    <div class='mb-16 space-y-3'>
+      <div class='flex items-center gap-3'>
+        <!-- Change accent from bar to dot -->
+        <div class={`h-3 w-3 bg-${accentColor} rounded-full`}></div>
+        <h2 class='text-3xl md:text-4xl font-bold'>
+          {title}
+        </h2>
+      </div>
+      <p class='text-muted-foreground md:text-lg pl-7'>
+        {subtitle}
+      </p>
+    </div>
+    ```
+  </Tab>
+  
+  <Tab title="ArticleCard">
+    Displays blog post information in a card format with hover effects.
+    
+    ### Props
+    
+    <ParamField path="title" type="string" required>
+      The blog post title
+    </ParamField>
+    
+    <ParamField path="description" type="string" required>
+      Brief description of the post
+    </ParamField>
+    
+    <ParamField path="dateCreated" type="Date" required>
+      Publication date
+    </ParamField>
+    
+    <ParamField path="tags" type="string[]" required>
+      Array of tag strings
+    </ParamField>
+    
+    <ParamField path="slug" type="string" required>
+      URL slug for the post
+    </ParamField>
+    
+    <ParamField path="cover_image" type="string">
+      Optional cover image URL
+    </ParamField>
+    
+    ### Usage
+    
+    ```astro
+    ---
+    import { ArticleCard } from '@/components/shared';
+    ---
+    
+    <ArticleCard
+      title="Getting Started with Astro"
+      description="Learn the basics of Astro framework"
+      dateCreated={new Date('2024-03-05')}
+      tags={['astro', 'web-dev']}
+      slug="getting-started-with-astro"
+      cover_image="/images/astro-cover.jpg"
+    />
+    ```
+    
+    ### Customization Example
+    
+    Add a reading time indicator:
+    
+    ```astro src/components/shared/ArticleCard.astro
+    ---
+    interface Props {
+      // ... existing props
+      readingTime?: number;
+    }
+    
+    const { readingTime, /* ... other props */ } = Astro.props;
+    ---
+    
+    <div class='flex items-center justify-between'>
+      <time class='text-sm' datetime={dateCreated.toISOString()}>
+        {formattedDate}
+      </time>
+      {readingTime && (
+        <span class='text-sm text-muted-foreground'>
+          {readingTime} min read
+        </span>
+      )}
+    </div>
+    ```
+  </Tab>
+  
+  <Tab title="ThemeSwitcher">
+    A button that cycles through light, dark, and retro themes.
+    
+    ### Features
+    
+    - Cycles through three themes: light → dark → retro
+    - Persists theme preference in localStorage
+    - Respects system color scheme preference
+    - Animated icon transitions
+    
+    ### Usage
+    
+    ```astro
+    ---
+    import ThemeSwitcher from '@/components/shared/ThemeSwitcher.astro';
+    ---
+    
+    <ThemeSwitcher />
+    ```
+    
+    ### Customization Example
+    
+    Change to toggle between only light and dark:
+    
+    ```typescript
+    const cycleTheme = () => {
+      const themes: Theme[] = ['light', 'dark']; // Remove 'retro'
+      const current = getTheme();
+      const next = current === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    };
+    ```
+  </Tab>
+</Tabs>
+
+## Navigation Components
+
+<Tabs>
+  <Tab title="Navbar">
+    The main navigation bar component at the top of the page.
+    
+    **Location:** `src/components/navs/Navbar.astro`
+    
+    ### Customization Ideas
+    
+    1. **Add Navigation Links**
+    
+    ```astro
+    <nav class="flex gap-6">
+      <a href="/">Home</a>
+      <a href="/blog">Blog</a>
+      <a href="/projects">Projects</a>
+      <!-- Add your custom link -->
+      <a href="/services">Services</a>
+    </nav>
+    ```
+    
+    2. **Change Logo Style**
+    
+    ```astro
+    <a href="/" class="text-2xl font-bold">
+      {siteConfig.name}
+    </a>
+    ```
+  </Tab>
+  
+  <Tab title="Footer">
+    The footer component with copyright and links.
+    
+    **Location:** `src/components/navs/Footer.astro`
+    
+    ### Customization Ideas
+    
+    1. **Add Social Links**
+    
+    ```astro
+    <div class="flex gap-4">
+      <a href="https://twitter.com/yourusername">Twitter</a>
+      <a href="https://github.com/yourusername">GitHub</a>
+      <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+    </div>
+    ```
+    
+    2. **Add Newsletter Signup**
+    
+    ```astro
+    <div class="max-w-md">
+      <h3>Subscribe to Newsletter</h3>
+      <NewsletterForm />
+    </div>
+    ```
+  </Tab>
+</Tabs>
+
+## Home Page Components
+
+Components specific to the homepage are located in `src/components/home/`.
+
+<ParamField path="HeroText" type="component">
+  Displays the main hero section text and call-to-action
+  
+  **File:** `src/components/home/HeroText.astro`
+</ParamField>
+
+<ParamField path="HeroImage" type="component">
+  Shows the hero image with animations
+  
+  **File:** `src/components/home/HeroImage.astro`
+</ParamField>
+
+<ParamField path="About" type="component">
+  The about section with your description and image
+  
+  **File:** `src/components/home/About.astro`
+</ParamField>
+
+<ParamField path="WorkExperience" type="component">
+  Displays your work experience timeline
+  
+  **File:** `src/components/home/WorkExperience.astro`
+</ParamField>
+
+<ParamField path="Projects" type="component">
+  Showcases your projects in a grid layout
+  
+  **File:** `src/components/home/Projects.astro`
+</ParamField>
+
+<ParamField path="Blogs" type="component">
+  Lists recent blog posts
+  
+  **File:** `src/components/home/Blogs.astro`
+</ParamField>
+
+## Creating Custom Components
+
+Follow these steps to create your own custom component:
+
+<Steps>
+  <Step title="Create the component file">
+    Create a new `.astro` file in the appropriate directory:
+    
+    ```bash
+    touch src/components/shared/CustomBadge.astro
+    ```
+  </Step>
+  
+  <Step title="Define the component">
+    ```astro src/components/shared/CustomBadge.astro
+    ---
+    interface Props {
+      label: string;
+      variant?: 'primary' | 'secondary';
+    }
+    
+    const { label, variant = 'primary' } = Astro.props;
+    ---
+    
+    <span 
+      class:list={[
+        'px-3 py-1 rounded-full text-sm font-medium',
+        variant === 'primary' && 'bg-primary text-primary-foreground',
+        variant === 'secondary' && 'bg-secondary text-secondary-foreground'
+      ]}
+    >
+      {label}
+    </span>
+    ```
+  </Step>
+  
+  <Step title="Export from index">
+    Add to `src/components/shared/index.ts`:
+    
+    ```typescript
+    export { default as CustomBadge } from './CustomBadge.astro';
+    ```
+  </Step>
+  
+  <Step title="Use in your pages">
+    ```astro
+    ---
+    import { CustomBadge } from '@/components/shared';
+    ---
+    
+    <CustomBadge label="New" variant="primary" />
+    ```
+  </Step>
+</Steps>
+
+## Component Best Practices
+
+<Note>
+  **Keep components focused:** Each component should have a single, well-defined purpose.
+</Note>
+
+<Note>
+  **Use TypeScript interfaces:** Always define prop types for better development experience.
+</Note>
+
+<Note>
+  **Make components responsive:** Use Tailwind's responsive prefixes (sm:, md:, lg:) for mobile-first design.
+</Note>
+
+<Warning>
+  When modifying components that use `transition:name` attributes, be careful not to create duplicate names, as this can break Astro's view transitions.
+</Warning>
+
+## Advanced Customizations
+
+### Adding Interactive Features
+
+For components that need client-side interactivity, use Astro's `<script>` tag:
+
+```astro
+<button id="my-button" class="btn">Click me</button>
+
+<script>
+  function handleClick() {
+    console.log('Button clicked!');
+  }
+  
+  const button = document.getElementById('my-button');
+  button?.addEventListener('click', handleClick);
+  
+  // Re-initialize on page transitions
+  document.addEventListener('astro:page-load', () => {
+    const button = document.getElementById('my-button');
+    button?.addEventListener('click', handleClick);
+  });
+</script>
+```
+
+### Using Framework Components
+
+Astro supports React, Vue, Svelte, and other frameworks. To use a React component:
+
+```astro
+---
+import ReactCounter from '@/components/ReactCounter.tsx';
+---
+
+<!-- Make it interactive with client:load -->
+<ReactCounter client:load initialCount={0} />
+```
+
+## Component Examples Repository
+
+Check out the existing components in the source code for more examples:
+
+- **Glow effect:** `ArticleCard.astro:95-146`
+- **Theme detection:** `ThemeSwitcher.astro:46-82`
+- **Modal implementation:** `ShareModal.astro`
+- **Form handling:** `NewsletterForm.astro`

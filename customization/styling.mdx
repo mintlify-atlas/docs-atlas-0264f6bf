@@ -1,0 +1,315 @@
+---
+title: 'Styling'
+description: 'Learn how to customize the styling and themes of your Astro Portfolio'
+icon: 'palette'
+---
+
+## Overview
+
+Astro Portfolio v3 uses **Tailwind CSS v4** with a modern theming system that supports light, dark, and retro modes. The styling is managed through CSS custom properties (CSS variables) for easy theme customization.
+
+## Tailwind CSS v4 Setup
+
+The project uses the new Tailwind CSS v4 syntax with inline configuration in the global stylesheet.
+
+### Global Styles Location
+
+All styles are defined in `src/styles/global.css`:
+
+```css src/styles/global.css
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant retro (&:is(.retro *));
+```
+
+## Theme System
+
+The portfolio includes three built-in themes:
+
+<Tabs>
+  <Tab title="Light Theme">
+    The default light theme with a clean, minimal aesthetic using neutral colors.
+    
+    ```css
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --primary: oklch(0.205 0 0);
+      --secondary: oklch(0.55 0.15 250);
+      /* ... more colors */
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Dark Theme">
+    A sophisticated dark theme with subtle color accents and high contrast.
+    
+    ```css
+    .dark {
+      --background: oklch(0.2136 0.0483 257.95);
+      --foreground: oklch(0.9636 0.0328 106.9994);
+      --primary: oklch(0.922 0 0);
+      --secondary: oklch(0.7872 0.096 181.8426);
+      /* ... more colors */
+    }
+    ```
+  </Tab>
+  
+  <Tab title="Retro Theme">
+    A nostalgic retro theme inspired by DaisyUI's retro palette with warm tones.
+    
+    ```css
+    .retro {
+      --background: oklch(91.637% 0.034 90.515);
+      --foreground: oklch(44% 0.011 73.639);
+      --primary: oklch(0.58 0.15 35);
+      --secondary: oklch(0.52 0.08 120);
+      /* ... more colors */
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Color System
+
+The theme uses a semantic color system based on OKLCH color space for perceptual uniformity:
+
+<ParamField path="background" type="color">
+  Main background color for the page
+</ParamField>
+
+<ParamField path="foreground" type="color">
+  Main text color
+</ParamField>
+
+<ParamField path="primary" type="color">
+  Primary brand color used for important UI elements
+</ParamField>
+
+<ParamField path="secondary" type="color">
+  Secondary accent color for highlights and links
+</ParamField>
+
+<ParamField path="muted" type="color">
+  Muted background color for subtle elements
+</ParamField>
+
+<ParamField path="accent" type="color">
+  Accent color for emphasis
+</ParamField>
+
+<ParamField path="border" type="color">
+  Border color for dividers and outlines
+</ParamField>
+
+<ParamField path="card" type="color">
+  Background color for cards and elevated surfaces
+</ParamField>
+
+## Customizing Colors
+
+To customize your theme colors, edit the CSS variables in `src/styles/global.css`:
+
+```css src/styles/global.css
+:root {
+  --primary: oklch(0.205 0 0);     /* Change primary color */
+  --secondary: oklch(0.55 0.15 250); /* Change secondary color */
+  --background: oklch(1 0 0);       /* Change background */
+}
+```
+
+<Note>
+  The project uses OKLCH color space for better color consistency. Use tools like [OKLCH Color Picker](https://oklch.com/) to generate colors.
+</Note>
+
+## Custom Utilities
+
+The project includes several custom utility classes:
+
+### Container Fluid
+
+A responsive container with consistent padding:
+
+```css
+.container-fluid {
+  @apply px-4 sm:px-6 w-full mx-auto max-w-6xl;
+}
+```
+
+**Usage:**
+
+```astro
+<div class="container-fluid">
+  <h1>Content with consistent padding</h1>
+</div>
+```
+
+### First Letter Color
+
+Applies accent color to the first letter of text:
+
+```css
+.first-letter-color {
+  @apply first-letter:text-secondary retro:first-letter:text-primary;
+}
+```
+
+**Usage:**
+
+```astro
+<h1 class="first-letter-color">Beautiful Typography</h1>
+```
+
+## Custom Animations
+
+The theme includes several custom animations for smooth transitions:
+
+<CodeGroup>
+```css Slide Animations
+@keyframes slide-in-bottom {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Usage */
+.animate-slide-in-bottom {
+  animation: slide-in-bottom 0.6s ease-out;
+}
+```
+
+```css Fade Animations
+@keyframes blur-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Usage */
+.animate-blur-fade-in {
+  animation: blur-fade-in 0.8s ease-out;
+}
+```
+
+```css Scale Animations
+@keyframes scale-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Usage */
+.animate-scale-fade-in {
+  animation: scale-fade-in 0.5s ease-out;
+}
+```
+</CodeGroup>
+
+## Staggered Animations
+
+Create beautiful staggered entrance animations:
+
+```astro
+<div class="animate-stagger">
+  <div>Item 1</div> <!-- Animates with 0.1s delay -->
+  <div>Item 2</div> <!-- Animates with 0.2s delay -->
+  <div>Item 3</div> <!-- Animates with 0.3s delay -->
+</div>
+```
+
+## Theme-Specific Styling
+
+Use custom variants to apply styles based on the active theme:
+
+```astro
+<!-- Light theme only -->
+<div class="bg-white dark:bg-transparent">
+
+<!-- Dark theme only -->
+<div class="hidden dark:block">
+
+<!-- Retro theme only -->
+<div class="retro:border-4 retro:border-primary">
+
+<!-- Multiple themes -->
+<p class="text-primary retro:text-secondary dark:text-accent">
+```
+
+## Custom Border Radius
+
+The theme includes a flexible border radius system:
+
+```css
+--radius: 0.625rem; /* Base radius */
+--radius-sm: calc(var(--radius) - 4px);
+--radius-md: calc(var(--radius) - 2px);
+--radius-lg: var(--radius);
+--radius-xl: calc(var(--radius) + 4px);
+```
+
+**Usage:**
+
+```astro
+<div class="rounded-[var(--radius-lg)]">
+  <button class="rounded-[var(--radius-sm)]">Click me</button>
+</div>
+```
+
+## Typography
+
+The site uses the Inter font family loaded through Astro's Font API:
+
+```astro src/layouts/Layout.astro
+import { Font } from 'astro:assets';
+
+<Font cssVariable='--font-inter' />
+```
+
+Apply it globally:
+
+```css
+body {
+  font-family: var(--font-inter), sans-serif;
+}
+```
+
+<Warning>
+  Be careful when modifying animation durations, as they're synchronized with Astro's view transitions. Changes may cause visual glitches during page navigation.
+</Warning>
+
+## Best Practices
+
+<Steps>
+  <Step title="Use CSS Variables">
+    Always use CSS variables for colors to maintain theme consistency
+  </Step>
+  
+  <Step title="Test All Themes">
+    Test your customizations in all three themes (light, dark, retro)
+  </Step>
+  
+  <Step title="Maintain Accessibility">
+    Ensure sufficient color contrast ratios for text readability
+  </Step>
+  
+  <Step title="Use Semantic Colors">
+    Use semantic color names (primary, secondary) instead of specific colors (blue, red)
+  </Step>
+</Steps>

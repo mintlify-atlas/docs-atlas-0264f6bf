@@ -1,0 +1,263 @@
+---
+title: "Site Configuration Reference"
+description: "Complete reference for the site configuration object and SiteConfig interface"
+---
+
+This page documents the site configuration defined in `src/config.ts`, which contains site metadata, personal information, and branding details used throughout the portfolio.
+
+## Overview
+
+The site configuration exports a `siteConfig` object that implements the `SiteConfig` interface, providing type-safe access to site metadata across all pages and components.
+
+```typescript
+// Configuration file location
+~/workspace/source/src/config.ts
+```
+
+## SiteConfig Interface
+
+The `SiteConfig` interface defines the structure for site configuration:
+
+```typescript
+export interface SiteConfig {
+  name: string;
+  title: string;
+  description: string;
+  tagline: string;
+  authorDescription: string;
+  avatar: ImageMetadata;
+  profileImage: ImageMetadata;
+  url: string;
+  location: string;
+  email: string;
+  phone: string;
+}
+```
+
+## Configuration Fields
+
+<ParamField path="name" type="string" required>
+  Personal or brand name displayed across the site.
+  
+  **Value:** `"Lewis Kori"`
+  
+  **Usage:** Used in headers, footers, and metadata
+</ParamField>
+
+<ParamField path="title" type="string" required>
+  Full site title used for SEO and browser tabs. Includes name and value proposition.
+  
+  **Value:** `"Lewis Kori – Building Products, Systems, and Leverage"`
+  
+  **Usage:** 
+  - Page title in `<title>` tags
+  - Open Graph titles
+  - SEO meta tags
+</ParamField>
+
+<ParamField path="url" type="string" required>
+  The canonical URL of the site. Must be a complete URL including protocol.
+  
+  **Value:** `"https://lewiskori.com"`
+  
+  **Usage:**
+  - Canonical URLs
+  - Open Graph URL metadata
+  - Sitemap generation
+  - Social sharing
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  Comprehensive site description for SEO and social sharing. Explains the focus and purpose of the site.
+  
+  **Value:** `"Entrepreneur and product builder working at the intersection of technology, capital, and trust. Building platforms, advising institutions, and exploring how systems scale."`
+  
+  **Usage:**
+  - Meta description tags
+  - Open Graph descriptions
+  - Social media previews
+  - RSS feed descriptions
+</ParamField>
+
+<ParamField path="tagline" type="string" required>
+  Short, memorable tagline or mission statement.
+  
+  **Value:** `"Building Products, Systems and Companies That Endure"`
+  
+  **Usage:**
+  - Hero sections
+  - About page headers
+  - Email signatures
+</ParamField>
+
+<ParamField path="authorDescription" type="string" required>
+  Detailed author bio describing professional focus and expertise.
+  
+  **Value:** `"I am an entrepreneur and technologist focused on building scalable digital products, trusted platforms and businesses designed for long-term impact. My work spans product development, venture building and advisory across technology-driven markets."`
+  
+  **Usage:**
+  - About page
+  - Author bio sections
+  - Blog post author cards
+</ParamField>
+
+<ParamField path="avatar" type="ImageMetadata" required>
+  Avatar image used for profile pictures and small displays.
+  
+  **Value:** `aboutImage` (imported from `@/assets/about-image.webp`)
+  
+  **Type:** `ImageMetadata` (Astro's optimized image type)
+  
+  **Usage:**
+  - Profile pictures
+  - Blog author avatars
+  - Social media thumbnails
+</ParamField>
+
+<ParamField path="profileImage" type="ImageMetadata" required>
+  Larger profile image for hero sections and featured displays.
+  
+  **Value:** `profileImage` (imported from `@/assets/lewis-profile-no-bg.webp`)
+  
+  **Type:** `ImageMetadata` (Astro's optimized image type)
+  
+  **Format:** WebP with transparent background
+  
+  **Usage:**
+  - Homepage hero section
+  - About page header
+  - Large format displays
+</ParamField>
+
+<ParamField path="location" type="string" required>
+  Geographic location of the site owner.
+  
+  **Value:** `"  Kenya"`
+  
+  **Note:** Contains leading spaces (may be intentional for formatting)
+  
+  **Usage:**
+  - Contact page
+  - Footer information
+  - About page location details
+</ParamField>
+
+<ParamField path="email" type="string" required>
+  Contact email address for inquiries.
+  
+  **Value:** `"n8tocd0jy@mozmail.com"`
+  
+  **Usage:**
+  - Contact page
+  - Footer contact links
+  - mailto: links
+  - Email obfuscation
+</ParamField>
+
+<ParamField path="phone" type="string" required>
+  Contact phone number with country code.
+  
+  **Value:** `"+254 712 345678"`
+  
+  **Format:** International format with country code (+254 for Kenya)
+  
+  **Usage:**
+  - Contact page
+  - Footer contact information
+  - tel: links
+</ParamField>
+
+## SocialData Interface
+
+The file also exports a `SocialData` interface for social media links:
+
+```typescript
+export interface SocialData {
+  name: string;
+  url: string;
+  icon: string;
+  ariaLabel: string;
+}
+```
+
+<ParamField path="SocialData.name" type="string">
+  Display name of the social platform (e.g., "Twitter", "GitHub")
+</ParamField>
+
+<ParamField path="SocialData.url" type="string">
+  Full URL to the social media profile
+</ParamField>
+
+<ParamField path="SocialData.icon" type="string">
+  Icon identifier or path for displaying platform icon
+</ParamField>
+
+<ParamField path="SocialData.ariaLabel" type="string">
+  Accessibility label for screen readers
+</ParamField>
+
+## Complete Configuration Object
+
+```typescript
+import aboutImage from '@/assets/about-image.webp';
+import profileImage from '@/assets/lewis-profile-no-bg.webp';
+
+export const siteConfig: SiteConfig = {
+  name: 'Lewis Kori',
+  title: 'Lewis Kori – Building Products, Systems, and Leverage',
+  url: 'https://lewiskori.com',
+  description:
+    'Entrepreneur and product builder working at the intersection of technology, capital, and trust. Building platforms, advising institutions, and exploring how systems scale.',
+  tagline: 'Building Products, Systems and Companies That Endure',
+  authorDescription:
+    'I am an entrepreneur and technologist focused on building scalable digital products, trusted platforms and businesses designed for long-term impact. My work spans product development, venture building and advisory across technology-driven markets.',
+  avatar: aboutImage,
+  location: '  Kenya',
+  email: 'n8tocd0jy@mozmail.com',
+  phone: '+254 712 345678',
+  profileImage: profileImage,
+};
+```
+
+## Usage Example
+
+Import and use the site configuration in your Astro components:
+
+```astro
+---
+import { siteConfig } from '@/config';
+---
+
+<html>
+  <head>
+    <title>{siteConfig.title}</title>
+    <meta name="description" content={siteConfig.description} />
+    <link rel="canonical" href={siteConfig.url} />
+  </head>
+  <body>
+    <h1>{siteConfig.name}</h1>
+    <p>{siteConfig.tagline}</p>
+  </body>
+</html>
+```
+
+## Image Assets
+
+The configuration references two optimized image assets:
+
+**Avatar Image**
+- Path: `src/assets/about-image.webp`
+- Format: WebP (optimized for web)
+- Usage: Profile pictures, thumbnails
+
+**Profile Image**
+- Path: `src/assets/lewis-profile-no-bg.webp`
+- Format: WebP with transparent background
+- Usage: Hero sections, large displays
+
+Both images are imported as `ImageMetadata` and automatically optimized by Astro's image service.
+
+## Related Configuration
+
+- [Astro Configuration](/reference/astro-config) - Core Astro framework settings
+- [Content Schema](/reference/content-schema) - Content collections definitions

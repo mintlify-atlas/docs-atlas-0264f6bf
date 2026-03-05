@@ -1,0 +1,168 @@
+---
+title: "Deploying to Cloudflare Pages"
+description: "Deploy your Astro Portfolio v3 to Cloudflare Pages with automatic deployments and preview environments"
+---
+
+## Overview
+
+Astro Portfolio v3 is configured to deploy seamlessly to Cloudflare Pages using the official `@astrojs/cloudflare` adapter. The project is set up for SSR (Server-Side Rendering) mode, enabling dynamic functionality while benefiting from Cloudflare's global edge network.
+
+## Adapter Configuration
+
+The project uses the Cloudflare adapter configured in `astro.config.mjs:9-16`:
+
+```js
+import cloudflare from '@astrojs/cloudflare';
+
+export default defineConfig({
+  output: 'server',
+  adapter: cloudflare(),
+  site: 'https://lewiskori.com',
+  // ... other configuration
+});
+```
+
+## Deployment Process
+
+<Steps>
+  <Step title="Connect Your Repository">
+    1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com)
+    2. Navigate to **Pages** in the sidebar
+    3. Click **Create a project**
+    4. Select **Connect to Git**
+    5. Authorize Cloudflare to access your GitHub repository
+    6. Select the repository containing your Astro portfolio
+  </Step>
+
+  <Step title="Configure Build Settings">
+    Set the following build configuration:
+
+    | Setting | Value |
+    |---------|-------|
+    | **Production branch** | `main` |
+    | **Build command** | `pnpm build` |
+    | **Build output directory** | `dist` |
+    | **Node version** | `20` or higher |
+
+    <Note>
+    The project uses `pnpm` as the package manager. Cloudflare Pages will automatically detect this from the `pnpm-lock.yaml` file.
+    </Note>
+  </Step>
+
+  <Step title="Set Environment Variables">
+    Configure the required environment variables in the Cloudflare Pages dashboard:
+
+    - `BEEHIIV_PUBLICATION_ID` - Your Beehiiv publication ID
+    - `BEEHIIV_API_KEY` - Your Beehiiv API key (mark as secret)
+    - `GTM_ID` - Your Google Tag Manager ID
+
+    See [Environment Variables](/deployment/environment-variables) for detailed setup.
+  </Step>
+
+  <Step title="Deploy">
+    Click **Save and Deploy**. Cloudflare Pages will:
+    1. Clone your repository
+    2. Install dependencies with `pnpm install`
+    3. Run the build command
+    4. Deploy the output to the edge network
+
+    Your site will be live at `https://[project-name].pages.dev` within minutes.
+  </Step>
+</Steps>
+
+## Wrangler Configuration
+
+The project includes a `wrangler.jsonc` configuration file for advanced Cloudflare Workers settings:
+
+```json
+{
+  "main": "dist/_worker.js/index.js",
+  "name": "astro-portfolio-v3",
+  "compatibility_date": "2026-01-26",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
+```
+
+<Info>
+The `nodejs_compat` compatibility flag enables Node.js runtime APIs required by the Astro server components.
+</Info>
+
+## Automatic Deployments
+
+Once connected, Cloudflare Pages automatically deploys your site:
+
+### Production Deployments
+
+- **Trigger**: Push to the `main` branch
+- **URL**: Your custom domain or `[project-name].pages.dev`
+- **Process**: Automatic build and deployment on every commit
+
+### Preview Deployments
+
+- **Trigger**: Pull requests to any branch
+- **URL**: Unique preview URL for each PR (e.g., `[commit-hash].[project-name].pages.dev`)
+- **Features**:
+  - Test changes before merging
+  - Share previews with stakeholders
+  - Automatic updates on new commits
+
+<Note>
+Preview deployments use the same build configuration and environment variables as production, ensuring consistency across environments.
+</Note>
+
+## Build Output
+
+The Cloudflare adapter produces:
+
+- `dist/_worker.js/index.js` - The Cloudflare Workers runtime entry point
+- `dist/` - Static assets and rendered pages
+- Server-side rendering capabilities for dynamic routes
+
+## Performance Features
+
+Deploying to Cloudflare Pages provides:
+
+- **Global CDN**: Content served from 300+ data centers worldwide
+- **Edge Computing**: Server-side rendering at the edge for minimal latency
+- **Automatic Caching**: Static assets cached automatically
+- **DDoS Protection**: Built-in security and protection
+- **Unlimited Bandwidth**: No additional costs for traffic
+
+## Troubleshooting
+
+<Warning>
+If your build fails, check the following:
+- Ensure all environment variables are set correctly
+- Verify the Node.js version is 20 or higher
+- Check that `pnpm-lock.yaml` is committed to your repository
+- Review build logs in the Cloudflare Pages dashboard
+</Warning>
+
+### Common Issues
+
+**Build command not found**: Make sure `pnpm` is properly detected. Cloudflare Pages automatically detects package managers from lock files.
+
+**Environment variables not working**: Ensure variables are set in the Cloudflare Pages dashboard, not just in your local `.env` file.
+
+**404 errors on routes**: Verify that `output: 'server'` is set in `astro.config.mjs` for SSR routes.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Environment Variables" icon="key" href="/deployment/environment-variables">
+    Configure API keys and secrets
+  </Card>
+  <Card title="Custom Domain" icon="globe" href="/deployment/custom-domain">
+    Set up your custom domain
+  </Card>
+</CardGroup>
